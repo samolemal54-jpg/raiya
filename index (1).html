@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raiya Official - Ultimate Secure Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #080808; color: #fff; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        .glass-card { background: #111; border: 1px solid #222; border-radius: 20px; position: relative; }
+        .trust-box { background: #111; border: 1px solid #222; border-radius: 15px; border-bottom: 2px solid #dc2626; padding: 12px; height: 100%; }
+        .pkg-card { background: #1a1a1a; border: 1px solid #333; border-radius: 18px; cursor: pointer; transition: 0.3s; }
+        .pkg-card.active { border-color: #dc2626; background: rgba(220, 38, 38, 0.1); }
+        .btn-green { background: #16a34a; transition: 0.3s; }
+        .btn-red { background: linear-gradient(90deg, #dc2626, #7f1d1d); }
+        .admin-panel { display: none; background: #000; border: 2px solid #dc2626; margin-top: 20px; padding: 25px; border-radius: 20px; z-index: 1000; position: fixed; top: 5%; left: 5%; width: 90%; height: 90%; overflow-y: auto; }
+        input, textarea { background: #111 !important; border: 1px solid #333 !important; color: #fff !important; outline: none; padding: 10px; border-radius: 8px; }
+        input:focus, textarea:focus { border-color: #dc2626 !important; }
+        /* Google Translate এর জন্য ফিক্স */
+        .notranslate { translate: no; }
+    </style>
+</head>
+<body class="flex flex-col items-center py-10 px-4 min-h-screen">
+
+    <div class="w-full max-w-md">
+        <div class="text-center mb-8">
+            <h1 id="siteTitle" class="text-5xl font-black italic text-white uppercase tracking-tighter notranslate">RAIYA <span class="text-red-600">OFFICIAL</span></h1>
+            <p id="siteTagline" class="text-gray-500 text-[10px] mt-2 uppercase tracking-[0.3em] font-bold">100% Automated ID Delivery System</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 mb-8">
+            <div class="trust-box text-center">
+                <p id="t1h" class="text-[10px] font-black text-yellow-500 uppercase">⚡ INSTANT ACCESS</p>
+                <p id="t1d" class="text-[8px] text-gray-400">পেমেন্ট সফল হওয়া মাত্রই স্ক্রিনে আইডি পাবেন।</p>
+            </div>
+            <div class="trust-box text-center">
+                <p id="t2h" class="text-[10px] font-black text-green-500 uppercase">✅ QUALITY CHECKED</p>
+                <p id="t2d" class="text-[8px] text-gray-400">প্রতিটি আইডি ফ্রেশ এবং রিকভারি মেইল যুক্ত।</p>
+            </div>
+            <div class="trust-box text-center">
+                <p id="t3h" class="text-[10px] font-black text-red-500 uppercase">🔒 SECURE UPI</p>
+                <p id="t3d" class="text-[8px] text-gray-400">আপনার তথ্য এবং পেমেন্ট ১০০% সুরক্ষিত।</p>
+            </div>
+            <div class="trust-box text-center">
+                <p id="t4h" class="text-[10px] font-black text-blue-500 uppercase">🛠️ AUTO SUPPORT</p>
+                <p id="t4d" class="text-[8px] text-gray-400">যেকোনো টেকনিক্যাল সমস্যায় আমরা আছি।</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 mb-6">
+            <div onclick="selectPkg(1)" id="p1" class="pkg-card p-4 text-center active">
+                <p class="text-[9px] font-bold text-gray-500 uppercase">Single</p>
+                <p class="text-xl font-black">1 ID</p>
+            </div>
+            <div onclick="selectPkg(5)" id="p5" class="pkg-card p-4 text-center">
+                <p class="text-[9px] font-bold text-gray-500 uppercase">Combo</p>
+                <p class="text-xl font-black">5 IDs</p>
+            </div>
+            <div onclick="selectPkg(10)" id="p10" class="pkg-card p-4 text-center">
+                <p class="text-[9px] font-bold text-gray-500 uppercase">Bulk</p>
+                <p class="text-xl font-black">10 IDs</p>
+            </div>
+        </div>
+
+        <div class="glass-card p-6 md:p-8 shadow-2xl">
+            <div id="stepSelection">
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <h2 class="text-xl font-bold uppercase" id="pNameDisplay">Fresh Gmail ID</h2>
+                        <span id="stockStatus" class="text-[10px] bg-green-900/30 text-green-500 px-2 py-0.5 rounded border border-green-800 font-bold notranslate">Stock: Checking...</span>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-[10px] text-gray-500 uppercase font-bold">Total Price</p>
+                        <p class="text-3xl font-black text-white italic notranslate">₹<span id="totalDisplay">0</span></p>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between bg-zinc-900/50 p-4 rounded-2xl border border-zinc-800 mb-8">
+                    <span class="text-xs font-bold text-gray-400 uppercase tracking-tighter">Quantity</span>
+                    <div class="flex items-center gap-4">
+                        <button onclick="changeQty(-1)" class="w-10 h-10 bg-zinc-800 rounded-xl font-bold text-2xl">-</button>
+                        <span id="qtyVal" class="font-black text-2xl w-6 text-center notranslate">1</span>
+                        <button onclick="changeQty(1)" class="w-10 h-10 bg-zinc-800 rounded-xl font-bold text-2xl">+</button>
+                    </div>
+                </div>
+                <button onclick="showPayment()" class="w-full btn-green py-4 rounded-2xl font-black uppercase tracking-widest text-lg shadow-xl">Buy Now (Next)</button>
+            </div>
+
+            <div id="stepPayment" class="hidden text-center">
+                <button onclick="hidePayment()" class="text-[10px] text-gray-600 mb-4 uppercase font-bold underline">← Go Back</button>
+                <div class="bg-white p-4 rounded-3xl mb-6 flex justify-center shadow-2xl mx-auto w-fit">
+                    <img id="qrCode" src="" alt="QR" class="w-48 h-48">
+                </div>
+                <p class="text-xs text-gray-400 font-bold uppercase mb-4 notranslate">Scan & Pay ₹<span id="qrAmt">0</span></p>
+                <input type="text" id="utrInput" placeholder="Enter 12 Digit UTR" class="w-full p-4 mb-4 rounded-xl text-center font-mono text-lg border border-zinc-700 notranslate">
+                <button onclick="processOrder()" class="w-full btn-red py-4 rounded-2xl font-black uppercase tracking-widest">Verify & Submit</button>
+            </div>
+
+            <div id="stepWaiting" class="hidden text-center py-10">
+                <div class="animate-pulse text-yellow-500 text-6xl mb-4">⏳</div>
+                <h3 class="text-xl font-bold uppercase italic">পেমেন্ট চেক হচ্ছে...</h3>
+                <p class="text-[10px] text-gray-500 mt-2">অ্যাডমিন পেমেন্ট কনফার্ম করলেই আইডি স্ক্রিনে আসবে।</p>
+                <p id="waitUTRDisp" class="text-[10px] mt-6 text-zinc-700 font-bold notranslate"></p>
+            </div>
+
+            <div id="stepDelivery" class="hidden mt-4 p-6 bg-green-600 rounded-3xl text-black shadow-2xl">
+                <h4 class="font-black uppercase text-center mb-3 border-b border-black/20 pb-1 italic tracking-widest">Approved! Your IDs:</h4>
+                <div id="idContent" class="bg-black text-green-400 p-4 rounded-xl font-mono text-[10px] whitespace-pre-wrap max-h-48 overflow-y-auto notranslate"></div>
+            </div>
+        </div>
+
+        <div class="mt-12 text-center opacity-20">
+            <p class="text-[9px] uppercase tracking-[0.5em] text-zinc-600 italic">SYSTEM - <span onclick="openAdmin()" class="cursor-pointer notranslate">ADMIN ACCESS</span></p>
+        </div>
+    </div>
+
+    <div id="adminPanel" class="admin-panel shadow-2xl">
+        <div class="flex justify-between items-center border-b border-zinc-800 pb-4 mb-6">
+            <h2 class="text-red-600 font-black uppercase italic text-xl">Raiya Master Control</h2>
+            <button onclick="closeAdmin()" class="bg-zinc-800 px-4 py-2 rounded-xl text-xs uppercase font-bold">Close ✕</button>
+        </div>
+        
+        <div class="mb-8 bg-zinc-950 p-4 rounded-2xl border border-zinc-900">
+            <h3 class="text-[10px] font-bold text-yellow-500 uppercase mb-3 tracking-widest">Pending Approvals</h3>
+            <div id="pendingList" class="space-y-3"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-[10px] uppercase font-black text-zinc-500">
+            <div class="space-y-4">
+                <p class="text-white border-l-2 border-red-600 pl-2">General Settings</p>
+                <div class="flex flex-col gap-2">
+                    <label>Site Title (HTML Allowed)</label>
+                    <input type="text" id="admTitle">
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label>Tagline</label>
+                    <input type="text" id="admTag">
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label>WhatsApp (with 91)</label>
+                    <input type="text" id="admWA">
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label>UPI ID</label>
+                    <input type="text" id="admUPI">
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <p class="text-white border-l-2 border-red-600 pl-2">Product & Trust Boxes</p>
+                <div class="grid grid-cols-2 gap-2">
+                    <div class="flex flex-col gap-1">
+                        <label>Product Name</label>
+                        <input type="text" id="admPName">
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <label>Price/ID</label>
+                        <input type="number" id="admPrice">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="text" id="admT1H" placeholder="Box 1 Head"> <input type="text" id="admT1D" placeholder="Box 1 Desc">
+                    <input type="text" id="admT2H" placeholder="Box 2 Head"> <input type="text" id="admT2D" placeholder="Box 2 Desc">
+                    <input type="text" id="admT3H" placeholder="Box 3 Head"> <input type="text" id="admT3D" placeholder="Box 3 Desc">
+                    <input type="text" id="admT4H" placeholder="Box 4 Head"> <input type="text" id="admT4D" placeholder="Box 4 Desc">
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-8">
+            <p class="text-white border-l-2 border-red-600 pl-2 mb-4 uppercase text-[10px] font-black">Stock Management (id:pass - one per line)</p>
+            <textarea id="admStock" class="w-full h-40 rounded-xl p-4"></textarea>
+        </div>
+        
+        <button onclick="saveAdmin()" class="w-full bg-green-700 py-5 rounded-2xl font-black uppercase text-sm mt-8 shadow-2xl hover:bg-green-600 transition">Save All Settings</button>
+    </div>
+
+    <script>
+        let config = JSON.parse(localStorage.getItem('raiya_v2_final')) || {
+            title: "RAIYA <span class='text-red-600'>OFFICIAL</span>",
+            tagline: "100% Automated ID Delivery System",
+            pName: "Fresh Gmail ID",
+            price: 10,
+            upi: "rakesh@upi",
+            whatsapp: "91XXXXXXXXXX",
+            t1h: "⚡ INSTANT ACCESS", t1d: "পেমেন্ট সফল হওয়া মাত্রই স্ক্রিনে আইডি পাবেন।",
+            t2h: "✅ QUALITY CHECKED", t2d: "প্রতিটি আইডি ফ্রেশ এবং রিকভারি মেইল যুক্ত।",
+            t3h: "🔒 SECURE UPI", t3d: "আপনার তথ্য এবং পেমেন্ট ১০০% সুরক্ষিত।",
+            t4h: "🛠️ AUTO SUPPORT", t4d: "যেকোনো টেকনিক্যাল সমস্যায় আমরা আছি।",
+            stock: ["demo1:pass1", "demo2:pass2"],
+            orders: []
+        };
+
+        let currentQty = 1;
+        let myOrderUTR = null;
+        let isAdminOpen = false; // এডিট মোড চেক করার জন্য
+
+        function refreshApp() {
+            if (isAdminOpen) return; // অ্যাডমিন প্যানেল খোলা থাকলে রিফ্রেশ হবে না
+
+            document.getElementById('siteTitle').innerHTML = config.title;
+            document.getElementById('siteTagline').innerText = config.tagline;
+            document.getElementById('pNameDisplay').innerText = config.pName;
+            document.getElementById('stockStatus').innerText = "Stock: " + config.stock.length;
+            document.getElementById('totalDisplay').innerText = config.price * currentQty;
+            document.getElementById('qtyVal').innerText = currentQty;
+            document.getElementById('qrAmt').innerText = config.price * currentQty;
+            document.getElementById('qrCode').src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=upi://pay?pa=${config.upi}&pn=Raiya&am=${config.price * currentQty}&cu=INR`;
+            
+            for(let i=1; i<=4; i++) {
+                document.getElementById(`t${i}h`).innerText = config[`t${i}h`];
+                document.getElementById(`t${i}d`).innerText = config[`t${i}d`];
+            }
+
+            // Sync Admin inputs (কেবল যখন প্রথম খোলা হয়)
+            document.getElementById('admTitle').value = config.title;
+            document.getElementById('admTag').value = config.tagline;
+            document.getElementById('admPName').value = config.pName;
+            document.getElementById('admPrice').value = config.price;
+            document.getElementById('admUPI').value = config.upi;
+            document.getElementById('admWA').value = config.whatsapp;
+            for(let i=1; i<=4; i++) {
+                document.getElementById(`admT${i}H`).value = config[`t${i}h`];
+                document.getElementById(`admT${i}D`).value = config[`t${i}d`];
+            }
+            document.getElementById('admStock').value = config.stock.join('\n');
+            
+            renderPending();
+            checkOrder();
+        }
+
+        function changeQty(v) {
+            let n = currentQty + v;
+            if(n >= 1 && n <= config.stock.length) { currentQty = n; refreshApp(); }
+        }
+
+        function selectPkg(q) {
+            if(config.stock.length >= q) { currentQty = q; refreshApp(); }
+            else { alert("স্টক কম আছে!"); }
+        }
+
+        function showPayment() {
+            document.getElementById('stepSelection').classList.add('hidden');
+            document.getElementById('stepPayment').classList.remove('hidden');
+        }
+
+        function hidePayment() {
+            document.getElementById('stepPayment').classList.add('hidden');
+            document.getElementById('stepSelection').classList.remove('hidden');
+        }
+
+        function processOrder() {
+            let utr = document.getElementById('utrInput').value;
+            if(utr.length < 12) { alert("সঠিক UTR নম্বর দিন!"); return; }
+            
+            let order = { utr: utr, qty: currentQty, status: 'pending', items: [] };
+            config.orders.push(order);
+            myOrderUTR = utr;
+            localStorage.setItem('raiya_v2_final', JSON.stringify(config));
+            
+            let msg = `New Order! UTR: ${utr}, Qty: ${currentQty}, Total: ₹${currentQty * config.price}.`;
+            window.open(`https://api.whatsapp.com/send?phone=${config.whatsapp}&text=${encodeURIComponent(msg)}`, '_blank');
+
+            document.getElementById('stepPayment').classList.add('hidden');
+            document.getElementById('stepWaiting').classList.remove('hidden');
+            document.getElementById('waitUTRDisp').innerText = "UTR: " + utr;
+            refreshApp();
+        }
+
+        function renderPending() {
+            let list = document.getElementById('pendingList');
+            list.innerHTML = "";
+            let pnd = config.orders.filter(o => o.status === 'pending');
+            pnd.forEach(o => {
+                let div = document.createElement('div');
+                div.className = "bg-black p-3 rounded-xl flex justify-between items-center border border-zinc-800";
+                div.innerHTML = `<div class="notranslate"><p class="text-white font-bold">${o.utr}</p><p class="text-zinc-500">Qty: ${o.qty} | ₹${o.qty * config.price}</p></div><button onclick="approveOrder('${o.utr}')" class="bg-green-600 text-[8px] px-4 py-2 rounded font-black uppercase">Approve</button>`;
+                list.appendChild(div);
+            });
+        }
+
+        function approveOrder(utr) {
+            let o = config.orders.find(ord => ord.utr === utr);
+            if(o && config.stock.length >= o.qty) {
+                o.status = 'approved';
+                for(let i=0; i<o.qty; i++) { o.items.push(config.stock.shift()); }
+                localStorage.setItem('raiya_v2_final', JSON.stringify(config));
+                refreshApp();
+            }
+        }
+
+        function checkOrder() {
+            if(!myOrderUTR) return;
+            let o = config.orders.find(ord => ord.utr === myOrderUTR);
+            if(o && o.status === 'approved') {
+                document.getElementById('stepWaiting').classList.add('hidden');
+                document.getElementById('stepDelivery').classList.remove('hidden');
+                document.getElementById('idContent').innerText = o.items.join('\n');
+            }
+        }
+
+        function openAdmin() { 
+            if(prompt("Security Key:") === "786") { 
+                isAdminOpen = true; 
+                document.getElementById('adminPanel').style.display = 'block'; 
+            } 
+        }
+        
+        function closeAdmin() { 
+            isAdminOpen = false; 
+            document.getElementById('adminPanel').style.display = 'none'; 
+        }
+
+        function saveAdmin() {
+            config.title = document.getElementById('admTitle').value;
+            config.tagline = document.getElementById('admTag').value;
+            config.pName = document.getElementById('admPName').value;
+            config.price = parseInt(document.getElementById('admPrice').value);
+            config.upi = document.getElementById('admUPI').value;
+            config.whatsapp = document.getElementById('admWA').value;
+            for(let i=1; i<=4; i++) {
+                config[`t${i}h`] = document.getElementById(`admT${i}H`).value;
+                config[`t${i}d`] = document.getElementById(`admT${i}D`).value;
+            }
+            config.stock = document.getElementById('admStock').value.split('\n').filter(l => l.trim() !== "");
+            localStorage.setItem('raiya_v2_final', JSON.stringify(config));
+            alert("Saved!");
+            closeAdmin();
+            refreshApp();
+        }
+
+        // রিফ্রেশ টাইমার
+        setInterval(refreshApp, 3000);
+        refreshApp();
+    </script>
+</body>
+</html>
